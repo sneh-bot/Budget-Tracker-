@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Budget Tracker - Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="signup-page">
+        <div class="shimmer-effect"></div>
+        <div class="auth-container">
+            <i class="fas fa-user-plus" style="font-size: 40px; color: #FFB6C1; margin-bottom: 15px;"></i>
+            <h2>Sign Up</h2>
+            {% if error %}
+            <div class="error-msg">{{ error }}</div>
+            {% endif %}
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+            <a href="{{ url_for('login') }}" class="signup-link">Back to Login</a>
+        </div>
+    </div>
+</body>
+</html>
